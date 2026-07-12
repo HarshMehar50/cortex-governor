@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: sample-workload
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["sample-workload:8080"]
+
+  - job_name: governor-ingest
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["governor-ingest:8081"]
