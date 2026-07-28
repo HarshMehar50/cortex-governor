@@ -19,7 +19,7 @@ public class MetricsController {
     public MetricsController(MetricsService metricsService) {
         this.metricsService = metricsService;
     }
-    // test
+
     @PostMapping("/metrics")
     public ResponseEntity<MetricsBatchResponse> ingest(@Valid @RequestBody MetricsBatchRequest request) {
         MetricsBatchResponse response = metricsService.ingest(request);
